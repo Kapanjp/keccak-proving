@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact degree frontier for a witness-free positive Keccak chi row-parity gate: quartic gate, no cubic gate (formal)",
       "targets": "EthLib.Cryptography.Hash.Keccak.State EthLib.Cryptography.Hash.Keccak.State.overwrite EthLib.Cryptography.Hash.Keccak.State.zero EthLib.Cryptography.Hash.Keccak.State.a0 EthLib.Cryptography.Hash.Keccak.chi",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5283-68b8289c896e-cbbbfdc75ce5.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/53022831438",
-      "updatedAt": "2026-12-31T22:27:19.271Z",
+      "updatedAt": "2026-12-31T22:27:26.307Z",
       "commentId": 8266713127,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-31T22:13:08Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T22:27:26.307Z"
     },
     {
       "id": "pr-5284-091b25b2ea09-83b215cd377a",
