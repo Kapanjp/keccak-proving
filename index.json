@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact lane-distance expansion curve of EthLib Keccak theta: 1 differing lane to at most 11, 2 to at most 20, 3 saturate all 25, sharp at every k",
       "targets": "EthLib.Cryptography.Hash.Keccak.State EthLib.Cryptography.Hash.Keccak.State.lane EthLib.Cryptography.Hash.Keccak.theta lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5265-8f893454a92d-6b03f1800205.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52997805300",
-      "updatedAt": "2026-12-31T19:31:54.503Z",
+      "updatedAt": "2026-12-31T19:32:01.078Z",
       "commentId": 8258144186,
       "githubAuthorId": 281311637,
       "prCreatedAt": "2026-12-31T15:27:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T19:32:01.078Z"
     },
     {
       "id": "pr-3470-03ee838793ba-524e1d162354",
