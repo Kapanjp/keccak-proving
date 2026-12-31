@@ -14,18 +14,20 @@
       "verification": "verified",
       "title": "Chebyshev-batched Keccak chi-layer verifier: exact 1599 bad-challenge frontier away from characteristic two, total collapse in characteristic two (formal)",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5264-d497c4627b7f-ff78ab5394cc.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52997805300",
-      "updatedAt": "2026-12-31T19:40:59.828Z",
+      "updatedAt": "2026-12-31T19:41:08.495Z",
       "commentId": 8257892288,
       "registrationPendingSince": "2026-12-31T15:56:26.358Z",
       "githubAuthorId": 284321788,
       "prCreatedAt": "2026-12-31T15:17:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T19:41:08.495Z"
     },
     {
       "id": "pr-5266-03f2495f8f3a-a7588d463c8b",
