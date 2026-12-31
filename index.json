@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Booleanity for 24-round EthLib Keccak-f trace polynomial-seed batching: non-Boolean escape at all degrees and one geometric check over 40,000 wires",
       "targets": "AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne DivisionRing.toRing Field.toDivisionRing EthLib.Cryptography.Models.KeccakBits.State Field.toCommRing NPow.toPow Monoid.toNPow MulZeroClass.toZero CommSemiring.toSemiring",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,11 +22,13 @@
       ],
       "report": "reports/pr-5206-16b0ea802a0b-3e7c0dbe3be8.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52875605437",
-      "updatedAt": "2026-12-31T09:26:21.459Z",
+      "updatedAt": "2026-12-31T09:26:28.265Z",
       "commentId": 8245191206,
       "githubAuthorId": 284321788,
       "prCreatedAt": "2026-12-31T03:55:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T09:26:28.265Z"
     },
     {
       "id": "pr-5210-219172f60a90-12fe5b0960be",
