@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact lane-wise centralizer frontier of EthLib Keccak chi and rho: rotations and two constants only (formal)",
       "targets": "EthLib.Cryptography.Hash.Keccak.State EthLib.Cryptography.Hash.Keccak.State.ofFn EthLib.Cryptography.Hash.Keccak.State.get EthLib.Cryptography.Hash.Keccak.chi EthLib.Cryptography.Hash.Keccak.rho EthLib.Cryptography.Hash.Keccak.rotl lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5250-bc97b7a21478-00320d780a05.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52971395362",
-      "updatedAt": "2026-12-31T13:35:52.114Z",
+      "updatedAt": "2026-12-31T13:36:00.266Z",
       "commentId": 8254132657,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-31T12:34:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T13:36:00.266Z"
     },
     {
       "id": "pr-5245-12e86e22bcfa-72559edc49bf",
