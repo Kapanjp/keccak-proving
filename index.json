@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Commit before correction: one complement challenge forces chi AND-term message width five exact",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi Function.Injective EthLib.Cryptography.Models.KeccakBits.xy lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5221-e25dddd70a63-a6f5539e1135.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52898411332",
-      "updatedAt": "2026-12-31T10:14:51.069Z",
+      "updatedAt": "2026-12-31T10:14:59.588Z",
       "commentId": 8248707633,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-31T08:21:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T10:14:59.588Z"
     },
     {
       "id": "pr-5224-fe02c3c5e1e4-3635175e6a0e",
