@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact numeric threshold sector frontier of EthLib Keccak theta: only zero, all-ones and empty thresholds survive (formal)",
       "targets": "EthLib.Cryptography.Hash.Keccak.State EthLib.Cryptography.Hash.Keccak.State.getD EthLib.Cryptography.Hash.Keccak.theta",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5259-08b7b9d45400-61505a9f8ce2.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52971395362",
-      "updatedAt": "2026-12-31T15:17:06.877Z",
+      "updatedAt": "2026-12-31T15:17:15.693Z",
       "commentId": 8256948572,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-31T14:37:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T15:17:15.693Z"
     },
     {
       "id": "pr-5260-fa7530b32083-95a6b0b5dd02",
