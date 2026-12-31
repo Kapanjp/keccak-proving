@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact period-two row-pattern frontier for EthLib Keccak chi: chi squared fixes a state iff every row is zero or has no two zeros at cyclic distance two, sharp",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi lambda thm NeZero",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5281-aae30e680dda-0a784cd345f0.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/53022831438",
-      "updatedAt": "2026-12-31T21:33:58.431Z",
+      "updatedAt": "2026-12-31T21:34:20.103Z",
       "commentId": 8265590407,
       "githubAuthorId": 282225377,
       "prCreatedAt": "2026-12-31T21:11:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T21:34:20.103Z"
     },
     {
       "id": "pr-3623-80cdc7243697-a250682a410d",
