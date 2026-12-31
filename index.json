@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Geometric batching of Keccak chi residuals: exact base-versus-bound frontier, base two certifies the chi layer",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi lambda PProd ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5229-8a5939bafe36-722df6297739.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52898411332",
-      "updatedAt": "2026-12-31T10:37:46.183Z",
+      "updatedAt": "2026-12-31T10:37:54.456Z",
       "commentId": 8250728043,
       "githubAuthorId": 282225377,
       "prCreatedAt": "2026-12-31T09:55:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T10:37:54.456Z"
     },
     {
       "id": "pr-5226-8ceecef2a2ed-fdaa7a18117e",
