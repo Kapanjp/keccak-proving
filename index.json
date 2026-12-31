@@ -16,18 +16,35 @@
       "targets": "AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne DivisionRing.toRing Field.toDivisionRing EthLib.Cryptography.Models.KeccakBits.State Field.toCommRing NPow.toPow Monoid.toNPow MulZeroClass.toZero CommSemiring.toSemiring",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "3750",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "3750",
+        "problem": "keccak-proving",
+        "returned_points": "750",
+        "total_award_budgets": "508925",
+        "total_awarded": "504370",
+        "total_impact_points": "9777",
+        "total_initial_points": "494593",
+        "total_note_points": "10575",
+        "total_reserved_points": "4555",
+        "total_returned_points": "87638",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-5155-a1301c324ebb-aa2da1ffb13c"
       ],
       "report": "reports/pr-5206-16b0ea802a0b-3e7c0dbe3be8.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52875605437",
-      "updatedAt": "2026-12-31T09:26:28.265Z",
+      "updatedAt": "2026-12-31T09:26:36.620Z",
       "commentId": 8245191206,
       "githubAuthorId": 284321788,
       "prCreatedAt": "2026-12-31T03:55:33Z",
       "failureKind": "jury-rejection",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-31T09:26:28.265Z"
     },
     {
