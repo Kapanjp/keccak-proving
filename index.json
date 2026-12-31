@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Jointly packing the pre-theta row and both theta parity vectors for the chi AND term: exact RMFE width five",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi EthLib.Cryptography.Models.KeccakBits.theta EthLib.Cryptography.Models.KeccakBits.zcoord EthLib.Cryptography.Models.KeccakBits.xy",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5216-40e0296e95e8-0006a3ff1bab.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52875605437",
-      "updatedAt": "2026-12-31T09:11:45.241Z",
+      "updatedAt": "2026-12-31T09:11:51.815Z",
       "commentId": 8247450922,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-31T07:18:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T09:11:51.815Z"
     },
     {
       "id": "pr-5215-c5eb64a029b3-89479afffd3a",
