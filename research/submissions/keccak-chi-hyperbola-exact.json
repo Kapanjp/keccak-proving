@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed dedup, formalization, local Lean and checker verification, and packaging, delegated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "Exact acceptance frontier of the hyperbola equation for one Keccak chi AND gate a xor ((not b) and c), over an arbitrary field F with no characteristic restriction. Put x = 1 - b, y = c (bit inputs), z a claimed AND value, and accept challenge t iff (t + x)(t + y) = t(t + 1) + z. Contribution.result proves the complete classification: (1) x != y and z != x*y: no challenge accepts (zero bad challenges for a wrong AND claim); (2) x != y and z = x*y: every challenge accepts; (3) x = y: exactly one challenge accepts for every claim z, correct or wrong, namely t = (2x - 1)(z - x*y), with the iff characterization of that witness; (4) for a wrong claim z != x*y, zero bad challenges iff x != y and exactly one bad challenge iff x = y, so the one-bad-challenge bound is sharp and cannot be improved to zero in general; (5) the same dichotomy stated directly at the chi gate with inputs 1 - b and c. The mechanism is exact cancellation of the quadratic challenge terms, leaving the affine equation (x + y - 1)t = z - x*y whose slope vanishes exactly for distinct bit inputs. Scope: one chi AND gate's challenge equation only; no 24-round, GKR-layer, or Fiat-Shamir soundness claim.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-chi-hyperbola-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/keccak-chi-hyperbola-exact.json --lean. Locally Lean 4.36.0 (611c117b), lean --trust=0 -DwarningAsError=true with the three Mathlib imports in the artifact: zero errors, axioms exactly propext, Classical.choice, Quot.sound. Six-kernel checker gate results and sizes in QUEUE-READY.md."
+  },
+  "kind": "lemma",
+  "limitations": "Single-gate exact frontier, not a protocol: nothing here bounds a full Keccak-f[1600] GKR/sumcheck layer, composes the 1600 chi AND gates of a round, or gives Fiat-Shamir soundness. Completeness is asymmetric by design of the equation: a correct claim with equal inputs accepts at exactly one challenge (t = x), so the equation alone is not a complete random-challenge verifier for equal inputs; its content is the exact bad-challenge dichotomy (0 iff distinct, 1 iff equal) for wrong claims. Inputs must be bits embedded in F; z is an arbitrary field element. No EthLib chi definition is imported; the chi mapping x = 1 - b, y = c is stated in the theorem's final clause.",
+  "novelty": "Dedup fresh 2026-12-31 (paced gh title search on MuncleUscles/keccak-proving): hyperbola, shifted product chi, product-claim chi, wrong AND claim all return no PRs. Closest family, disclosed: Mobius-ratio (#5213), determinant-claim (#5234), two-point shifted (#5212), Chebyshev-batched (#5240) and derivative-claim (#5207, merged) chi-layer verifiers, and multi-layer exactly-two-bad-challenges (#5186, merged) - each a different acceptance equation (ratio/determinant/discriminant/Chebyshev) with different bad-challenge loci. None states the hyperbola equation (t + x)(t + y) = t(t + 1) + z, its slope x + y - 1 vanishing exactly on distinct bit inputs, the 0-iff-distinct / 1-iff-equal wrong-claim dichotomy, the explicit witness (2x - 1)(z - x*y), or validity in characteristic two. Risk disclosed: jury may treat another single-equation bad-challenge variant as splitting the family.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #5207 (merged), derivative-claim GKR for a Keccak chi layer",
+      "relationship": "Closest credited bad-challenge verifier; discriminant-based equation and locus, not the hyperbola equation or its distinct/equal dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PRs #5213, #5234, #5212, #5240 (open), Mobius/determinant/shifted/Chebyshev chi verifiers",
+      "relationship": "Same family, different acceptance equations; Chebyshev variant collapses in characteristic two, this equation does not."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, Keccak-f[1600] chi step",
+      "relationship": "Defines chi bit a xor ((not b) and c); this record classifies challenges for that AND gate's claimed product."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Scout candidate built 2026-12-31: hyperbola verifier for a wrong chi AND claim. Expanding (t + x)(t + y) = t(t + 1) + z cancels t^2, leaving slope x + y - 1, which for bit inputs is 0 iff x != y and +-1 iff x = y; hence 0 bad challenges iff distinct, exactly 1 (explicit witness) iff equal, sharp. Title dedup clean; family collision disclosed in novelty.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "FIPS 202 chi: A'[x][y][z] = A[x][y][z] xor ((not A[x+1][y][z]) and A[x+2][y][z]).",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Defines the chi AND gate whose inputs 1 - b and c and claimed product z the theorem classifies.",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+      }
+    ]
+  },
+  "research_direction": "keccak chi AND hyperbola verifier: 0 bad challenges iff inputs distinct, exactly 1 iff equal, sharp",
+  "schema_version": 3,
+  "title": "Keccak chi AND hyperbola verifier: wrong claim has 0 bad challenges iff inputs distinct, exactly 1 iff equal, sharp (formal)"
+}
