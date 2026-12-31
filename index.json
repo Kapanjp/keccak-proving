@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact rho-after-chi lane-value sector frontier of EthLib Keccak-f[1600]: preserved iff one-bit rotation and chi-lane closed (formal)",
       "targets": "EthLib.Cryptography.Hash.Keccak.State EthLib.Cryptography.Hash.Keccak.State.get EthLib.Cryptography.Hash.Keccak.rho EthLib.Cryptography.Hash.Keccak.chi EthLib.Cryptography.Hash.Keccak.rotl",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5272-7ff7a8979365-83515fbf0abb.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52972321373",
-      "updatedAt": "2026-12-31T19:04:22.626Z",
+      "updatedAt": "2026-12-31T19:04:34.162Z",
       "commentId": 8262047438,
       "githubAuthorId": 282214097,
       "prCreatedAt": "2026-12-31T18:17:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T19:04:34.162Z"
     },
     {
       "id": "pr-3690-9042bd39ae8b-e99473e227b5",
