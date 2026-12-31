@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Five packed chi-row products fix the next theta column parity up to complement, and one extra bit fixes it exactly",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi EthLib.Cryptography.Models.KeccakBits.xy lambda thm NeZero ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5219-c2307ac3edb1-f8cfb602f03f.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52898411332",
-      "updatedAt": "2026-12-31T10:00:54.686Z",
+      "updatedAt": "2026-12-31T10:01:02.871Z",
       "commentId": 8248454922,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-31T08:09:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T10:01:02.871Z"
     },
     {
       "id": "pr-5213-a0bc0c258d19-5e1eef4466c3",
