@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Arbitrary-start Hasher256 injectivity frontier: capacity map decides the two-block regime, exact threshold 271-p at pending at most 71",
       "targets": "EthLib.Cryptography.Hash.Keccak.Hasher256 EthLib.Cryptography.Hash.Keccak.Hasher256.pending EthLib.Cryptography.Hash.Keccak.Hasher256.absorb EthLib.Cryptography.Hash.Keccak.Hasher256.state EthLib.Cryptography.Hash.Keccak.State",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5266-03f2495f8f3a-a7588d463c8b.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52997805300",
-      "updatedAt": "2026-12-31T19:36:11.370Z",
+      "updatedAt": "2026-12-31T19:36:17.943Z",
       "commentId": 8258303054,
       "githubAuthorId": 143047332,
       "prCreatedAt": "2026-12-31T15:33:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T19:36:17.943Z"
     },
     {
       "id": "pr-5265-8f893454a92d-6b03f1800205",
