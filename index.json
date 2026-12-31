@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Width-five chi-correlated RMFE product detects any single coefficient flip, width four cannot, and correction is impossible at width five",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi EthLib.Cryptography.Models.KeccakBits.xy lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5200-fd68296a11e3-1d1c0f582c6c.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52875605437",
-      "updatedAt": "2026-12-31T07:00:41.599Z",
+      "updatedAt": "2026-12-31T07:00:49.763Z",
       "commentId": 8241986500,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-31T02:35:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T07:00:49.763Z"
     },
     {
       "id": "pr-5210-219172f60a90-12fe5b0960be",
