@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact in-place coordinate-update complexity of EthLib Keccak chi: seven updates per row, 2240 for the full layer (formal)",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.xy EthLib.Cryptography.Models.KeccakBits.chi lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5220-875525d66e1b-7e4349cff144.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52907314613",
-      "updatedAt": "2026-12-31T11:27:51.141Z",
+      "updatedAt": "2026-12-31T11:28:00.297Z",
       "commentId": 8248683800,
       "githubAuthorId": 343934440,
       "prCreatedAt": "2026-12-31T08:20:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T11:28:00.297Z"
     },
     {
       "id": "pr-5066-18f03a09ae6c-a778ba6a4080",
