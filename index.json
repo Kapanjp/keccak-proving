@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Two-point shifted GKR for a Keccak chi layer: exactly one bad challenge iff discriminant equals p^2 h^2, sharp (formal)",
       "targets": "AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne DivisionRing.toRing Field.toDivisionRing MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5212-e2bcd29fbd63-1e10d5a6ac52.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52875605437",
-      "updatedAt": "2026-12-31T09:43:22.975Z",
+      "updatedAt": "2026-12-31T09:43:30.120Z",
       "commentId": 8245165789,
       "githubAuthorId": 153964677,
       "prCreatedAt": "2026-12-31T05:19:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T09:43:30.120Z"
     },
     {
       "id": "pr-5218-a0e754575f4f-021a32572cb6",
