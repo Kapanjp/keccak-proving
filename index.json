@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Two nonlinear side bits break the chi-correlated RMFE width-three barrier: one arbitrary side bit never suffices (formal)",
       "targets": "EthLib.Cryptography.Models.KeccakBits.State EthLib.Cryptography.Models.KeccakBits.chi EthLib.Cryptography.Models.KeccakBits.xy lambda Name find ite thm NeZero",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5257-9307e46dd395-8856472c8483.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/52971395362",
-      "updatedAt": "2026-12-31T14:42:24.487Z",
+      "updatedAt": "2026-12-31T14:42:31.838Z",
       "commentId": 8256482555,
       "githubAuthorId": 118528946,
       "prCreatedAt": "2026-12-31T14:00:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-31T14:42:31.838Z"
     },
     {
       "id": "pr-2401-a5ad17dd9d4f-05f8b0df9c4d",
