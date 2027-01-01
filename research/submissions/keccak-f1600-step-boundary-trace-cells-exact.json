@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed dedup, formalization, local Lean and checker verification, and packaging, delegated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "Exact whole-system trace-cell budget for proving all 24 rounds of pinned EthLib Keccak-f[1600], indexed by EthLib.Cryptography.Hash.Keccak.ROUNDS with ROUNDS=24 proved in the root statement. For every injective encoding of distinct (boundary,bit) pairs into committed cells: (1) step boundaries (input plus theta/rho/pi/chi/iota outputs, 5*ROUNDS+1=121 states) need at least 193600 bit cells; (2) round boundaries (ROUNDS+1=25 states) need at least 40000; (3) identity encodings attain both bounds, so neither constant improves; (4) meeting 193600 exactly forces zero wasted cells; (5) the granularity gap is exactly 96 states, 153600 cells; (6) lane/byte step traces are 3025/24200 cells; (7) k-round step traces cost (5k+1)*1600 and reach the full budget iff k=ROUNDS; (8) no injective step encoding fits below 193600; (9) each step family contributes 38400 cells, five families plus input reconstruct 193600; (10) each round exposes 8000 new cells; (11) two permutations double the floor to 387200; (12) step budget contains round budget with at least 153600 slack; (13) keccak256 rate/capacity split is 131648/61952 cells. Consumer: GKR/sumcheck/AIR trace-commitment sizing for the full permutation cannot budget below these floors.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-f1600-step-boundary-trace-cells-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/keccak-f1600-step-boundary-trace-cells-exact.json --lean. Locally Lean 4.36.0, lean --trust=0 -DwarningAsError=true, six-kernel checker gate 6/6 on final artifact bytes; axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Cell model: an encoding must assign distinct committed cells to distinct (boundary,bit) pairs, as required when each boundary bit is opened independently. It does not model packed-field encodings that store several bits per cell, compressed or batched openings, or proofs that avoid committing a boundary by composing step mappings inside one equation; those change the granularity, and clause (2) prices the round-boundary version of that choice. Counts are bit cells at the stated granularities, not AND gates, constraints, or prover time.",
+  "novelty": "Dedup fresh 2027-01-01 (gh title search MuncleUscles/keccak-proving: 'constraint count', 'cell count', 'trace cells', '24 round', '1600'). Closest: #3109 merged verifies a 38400-cell trace with round outputs; #841 closed exact answer-bit budget for 24 chi layers; #881 merged chi local-constraint counts; AND-gate lower-bound family #694/#593/#950 open. None states the whole-permutation step-boundary versus round-boundary trace-cell floors 193600/40000 for arbitrary injective encodings, attainment, zero-waste equality, partial-round iff, step/round decompositions, two-permutation doubling, or the 131648/61952 rate-capacity split. This is a system-level resource frontier over all 24 rounds, not a single-layer or single-gate count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #3109 (merged), verify a 38,400-cell trace with only round outputs",
+      "relationship": "Round-output trace verification at 38400 cells; no step-boundary floor, granularity gap, or arbitrary-encoding lower bound."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #841 (closed), exact linear-oracle answer-bit budget for 24 chi layers",
+      "relationship": "Chi-layer answer bits only; different object from whole-permutation boundary trace cells."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, Keccak-f[1600] 24 rounds, five step mappings",
+      "relationship": "Fixes ROUNDS=24 and the theta/rho/pi/chi/iota step structure counted here."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Volume-mode refill after #5293 triviality failure, following the credited whole-system resource-frontier genre: exact trace-cell floors for all 24 rounds at step and round granularity, sharp, with decompositions. Title dedup clean; closest trace/chi counts disclosed.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "FIPS 202: Keccak-f[1600] applies 24 rounds of theta/rho/pi/chi/iota on a 1600-bit state; keccak256 rate 1088, capacity 512.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Fixes the 24 rounds, five steps, 1600-bit state, and rate/capacity split counted in the theorem.",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+      }
+    ]
+  },
+  "research_direction": "Keccak-f[1600] GKR/AIR trace sizing: exact 193600 step-boundary and 40000 round-boundary cell floors",
+  "schema_version": 3,
+  "title": "Keccak-f[1600] all 24 rounds trace cells exact: 193600 step-boundary vs 40000 round-boundary floor, sharp (formal)"
+}
