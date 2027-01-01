@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed dedup, formalization, local Lean and checker verification, and packaging, delegated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "Exact bad-challenge union frontier for composing 24 Keccak-f[1600] round verifier equations. If each round admits at most one bad challenge value (the sharp single-gate chi situation), Contribution.result, indexed by the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.ROUNDS, proves ROUNDS = 24 and: (1) the union of the 24 bad-challenge sets has at most 24 elements; (2) a uniform challenge from a space of size q>0 is therefore bad with probability at most 24/q; (3) pairwise disjoint singleton bad sets attain exactly 24; (4) sharpness witness s i={i} on Fin 24 attains 24. Hence no composition argument using only the per-round one-bad-challenge bound can improve the constant 24; beating it requires cross-round structure.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-24round-bad-challenge-union-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/keccak-24round-bad-challenge-union-exact.json --lean. Locally Lean 4.36.0, lean --trust=0 -DwarningAsError=true, six-kernel checker gate 6/6 on final artifact bytes; axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Abstract composition bound: it assumes per-round bad sets of size at most one and a single shared challenge space; it does not prove any specific round equation has that property, model Fiat-Shamir grinding, adaptive challenges, or independent per-round challenges (where the bound would differ). Round indices are Fin ROUNDS over the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.ROUNDS, with ROUNDS = 24 proved in the root statement.",
+  "novelty": "Dedup fresh 2027-01-01 (gh title search MuncleUscles/keccak-proving: 'bad challenge union' 0 PRs; 'bad-challenge' adjacent family only). single-equation chi bad-challenge family (derivative-claim #5207 merged; Mobius #5213, determinant #5234, Chebyshev #5240 open; multi-layer two-bad #5186 merged) and Chebyshev-batched 1599 bad-challenge frontier (#5264 closed). Those bound one equation or one batched layer; none states the 24-round union constant, its 24/q probability form, disjoint-singleton attainment, or the optimality of 24 from per-round data alone. Risk: jury may read union bound as textbook; sharpness/optimality framing is the contribution.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #5207 (merged), derivative-claim GKR for a Keccak chi layer",
+      "relationship": "Per-equation bad-challenge bound of the kind composed here; no 24-round union statement."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #5264 (closed), Chebyshev-batched chi-layer 1599 bad-challenge frontier",
+      "relationship": "Batched single-layer count; different constant and no round-union optimality."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, Keccak-f[1600] 24 rounds",
+      "relationship": "Fixes the round count 24 composed in the theorem."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Volume-queue candidate built 2027-01-01 while the claim slot was occupied. Per-round at-most-one bad challenge unions to at most 24 over 24 rounds, probability 24/q, disjoint singletons attain it, so constant is optimal from per-round data. Title dedup clean; single-equation family disclosed.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "FIPS 202: Keccak-f[1600] applies 24 rounds of theta/rho/pi/chi/iota.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Fixes the 24 rounds whose bad-challenge sets are unioned.",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+      }
+    ]
+  },
+  "research_direction": "Keccak-f[1600] GKR round composition: exact 24 bad-challenge union bound and sharpness",
+  "schema_version": 3,
+  "title": "Keccak 24-round bad-challenge union exact: one bad challenge per round gives at most 24 total, 24/q, sharp (formal)"
+}
