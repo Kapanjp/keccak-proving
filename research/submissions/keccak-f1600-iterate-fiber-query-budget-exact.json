@@ -1,0 +1,62 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-executed dedup, formalization, local Lean and checker verification, and packaging, delegated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9"
+  },
+  "claim": "Exact inversion and distinct-query budget for every iterate of pinned EthLib Keccak-f[1600]: for all n, keccakF^[n] is bijective, every target B has fiber cardinal exactly 1 and a unique preimage, the fibers over all targets sum to 2^1600, the iterate graph has exactly 2^1600 input-output pairs, the collision-pair cardinal is 0, every finite set and duplicate-free list of states keeps its exact size under the iterate with image of all states equal to all states, and an injective family of m states exists iff m <= 2^1600, with composition by any iterate preserving injectivity, a unique split-iterate checkpoint state for every n+k trace, disjoint batches staying disjoint with additive cardinals, and exactly card s preimages landing in any target set s (2^1600 - card s outside it). Consumer: sponge/duplex and chained-permutation constructions and inversion procedures iterating keccakF, which can budget exactly one preimage per target at every iterate count and a sharp collision-free distinct-query capacity of 2^1600; a fiber of any other size would make inversion ambiguous or impossible, and capacity below the state count would force collisions earlier than the state space allows. Proof: induction on n from upstream keccakF_bijective, fiber/graph/collision cardinals from injectivity and surjectivity against card_state, pigeonhole upper bound and explicit enumeration family for sharpness. Own #5369 orbit cycle candidate was rejected on merit; this is a different root statement about fibers and query capacity, not orbit periods.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-f1600-iterate-fiber-query-budget-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/keccak-f1600-iterate-fiber-query-budget-exact.json --lean. Locally Lean 4.36.0, lean --trust=0 -DwarningAsError=true, six-kernel checker gate 6/6 on final artifact bytes; axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "This is the exact structural inversion/query budget of the full-state permutation iterate; it gives no cryptanalytic bound for truncated outputs, sponge capacity collisions, or reduced-round variants, and the 2^1600 capacity is the state-count ceiling, not a practical query limit. It does not estimate cycle structure or periods.",
+  "novelty": "Dedup fresh 2027-01-02 title searches (open+closed+merged): keccakF preimage, preimage count, fiber, bijective iterate, collision budget, distinct states keccakF, query budget, pigeonhole, inversion budget, keccakF injective. Closest: closed #5044 one-application unique preimages, closed #4432 permutation frontier of step mappings/round runs/Keccak-p, closed #4793 theta unique preimage, closed #3652/#4305 sponge preimage/collision query thresholds for Keccak-256/512 digests. None states the all-iterate fiber cardinal 1 with graph cardinal 2^1600, collision-pair cardinal 0, and sharp iff distinct-query capacity m <= 2^1600 for keccakF^[n]. Own #5369 orbit rejected on merit, different root disclosed.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #5044 (closed), Keccak-f[1600] bit-model permutation is bijective: every round and the 24-round permutation have unique preimages",
+      "relationship": "One permutation application; no all-iterate fiber cardinal, graph/collision counting, or sharp distinct-query capacity."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #4432 (closed), exact permutation frontier of EthLib Keccak step mappings, round runs and Keccak-p",
+      "relationship": "Step/round-run permutation frontier; not the iterate fiber and query-capacity budget stated here."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #3652 (closed), unified one-block Keccak-256/512 preimage query thresholds",
+      "relationship": "Digest-level sponge query thresholds; not full-state keccakF iterate fibers or exact 2^1600 distinct-state capacity."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, Keccak-f[1600] permutation on a 1600-bit state",
+      "relationship": "Fixes the 1600-bit state and 24-round permutation whose iterate inversion budget is counted here."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #5369 (own, closed, rejected on merit), orbit cycle bound",
+      "relationship": "Orbit period root, rejected; this submission is a different root statement on fibers and query capacity."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Volume refill after own #5369 orbit merit rejection; different substantive system root (all-iterate fibers, graph/collision cardinals, sharp distinct-query capacity) with upstream keccakF in the statement and a small canonical statement.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "FIPS 202: Keccak-f[1600] is a permutation of the 1600-bit state built from 24 rounds.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Fixes the permutation and state size whose iterate inversion and query budget is counted.",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+      }
+    ]
+  },
+  "research_direction": "Keccak-f[1600] all-iterate inversion budget: unit fibers, zero collision pairs, sharp 2^1600 query capacity",
+  "schema_version": 3,
+  "title": "Keccak-f[1600] iterate exact: fiber 1, collision pairs 0, sharp distinct-query capacity 2^1600 (formal)"
+}
