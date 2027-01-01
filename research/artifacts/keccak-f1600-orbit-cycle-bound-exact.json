@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.StateSpace",
+    "Mathlib.Tactic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/- Every state of pinned EthLib Keccak-f[1600] lies on a cycle of the\npermutation, of length at most the number of states 2^1600: there is no\ntransient tail. For every starting state A there is a period p with\n1 <= p <= 2^1600 and keccakF^[p] A = A. Consumer: chained-permutation\nconstructions (sponge squeezing, iterated hashing, cycle-walking) can\nbudget the worst-case return time by the state count and never need a\ntail term, because keccakF is a permutation of its 2^1600 states. -/\nnamespace Contribution\n\nopen EthLib.Cryptography.Hash.Keccak\n\ntheorem result :\n    ∀ A : State, ∃ p : Nat, 1 ≤ p ∧ p ≤ 2 ^ 1600 ∧\n      keccakF^[p] A = A := by\n  have hinj : ∀ n : Nat, Function.Injective (keccakF^[n]) := by\n    intro n\n    induction n with\n    | zero => exact Function.injective_id\n    | succ k ih =>\n      rw [Function.iterate_succ']\n      exact keccakF_injective.comp ih\n  have hcard : Fintype.card State = 2 ^ 1600 := by\n    rw [← FinEnum.card_eq_fintypeCard, card_state]\n  intro A\n  obtain ⟨i, j, hij, hEq⟩ :=\n    Fintype.exists_ne_map_eq_of_card_lt\n      (f := fun k : Fin (2 ^ 1600 + 1) => keccakF^[k.val] A)\n      (by rw [hcard, Fintype.card_fin]; omega)\n  wlog hlt : i.val < j.val generalizing i j with H\n  · exact H j i (Ne.symm hij) hEq.symm (by omega)\n  refine ⟨j.val - i.val, by omega, by have := j.isLt; omega, ?_⟩\n  have hsplit : keccakF^[j.val] A =\n      keccakF^[i.val]\n        (keccakF^[j.val - i.val] A) := by\n    have hsum : i.val + (j.val - i.val) = j.val := by omega\n    conv_lhs => rw [← hsum]\n    rw [Function.iterate_add_apply]\n  rw [hsplit] at hEq\n  exact (hinj i.val hEq).symm\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
